@@ -7,14 +7,10 @@ public class Main {
     static int[] temp;
     static void mergeSort(int left, int right) {
         if (left >= right) return;
-
         int mid = (left + right) / 2;
-
         mergeSort(left, mid);
         mergeSort(mid + 1, right);
-
         int i = left, j = mid + 1, k = left;
-
         while (i <= mid && j <= right) {
             if (comesBefore(index[i], index[j])) {
                 temp[k++] = index[i++];
@@ -22,30 +18,24 @@ public class Main {
                 temp[k++] = index[j++];
             }
         }
-
         while (i <= mid) temp[k++] = index[i++];
         while (j <= right) temp[k++] = index[j++];
-
         for (i = left; i <= right; i++) {
             index[i] = temp[i];
         }
     }
-
     static boolean comesBefore(int a, int b) {
         // Higher priority first (1 > 2 > 3)
         if (priority[a] != priority[b]) {
             return priority[a] < priority[b];
         }
-
-        // Earlier timestamp first
+   // Earlier timestamp first
         if (timestamp[a] != timestamp[b]) {
             return timestamp[a] < timestamp[b];
         }
-
         // Maintain original input order (stable)
         return a < b;
     }
-
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -57,22 +47,18 @@ public class Main {
 
         index = new int[n];
         temp = new int[n];
-
         for (int i = 0; i < n; i++) {
             logId[i] = sc.nextLong();
             priority[i] = sc.nextInt();
             timestamp[i] = sc.nextLong();
             index[i] = i;
         }
-
         mergeSort(0, n - 1);
-
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < n; i++) {
             if (i > 0) sb.append(" ");
             sb.append(logId[index[i]]);
         }
-
         System.out.println(sb);
         sc.close();
     }
