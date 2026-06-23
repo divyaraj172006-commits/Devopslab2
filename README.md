@@ -1,13 +1,10 @@
 import java.util.*;
-
 public class Main {
-
     static long[] logId;
     static int[] priority;
     static long[] timestamp;
     static int[] index;
     static int[] temp;
-
     static void mergeSort(int left, int right) {
         if (left >= right) return;
 
@@ -98,9 +95,7 @@ public class Main {
 
 
 import java.util.*;
-
 public class Main {
-
     static String[] arr;
     static int[] dist;
     static int[] idx;
